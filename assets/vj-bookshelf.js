@@ -22,7 +22,6 @@
   const title = q('.vj-book-heading'), cover = q('.vj-front img'), volume=q('.vj-volume');
   const stage=q('.vj-stage'), reader=q('.vj-reader'), frame=q('iframe'), external=q('.vj-direct'), close=q('.vj-close'), skip=q('.vj-skip'), note=q('.vj-reader-note');
   let active, flight, timer, generation=0, previousOverflow='';
-  const bookNodes = [];
   root.querySelectorAll('.vj-row').forEach((row,i) => {
     rows[i].forEach(entry => {
       const book = typeof entry === 'string' ? catalog[entry] : null;
@@ -31,12 +30,12 @@
       const [color,h,w] = book?[book.color,book.h,book.w]:entry;
       el.style.setProperty('--c',color); el.style.setProperty('--h',h+'%'); el.style.setProperty('--w',w);
       if(book){
-        el.type='button';el.dataset.book=entry;el.dataset.format=book.format;
+        el.type='button';el.dataset.book=entry;el.dataset.format=book.format;el.setAttribute('aria-haspopup','dialog');
         el.setAttribute('aria-label',book.title+' — '+t(book.format==='pdf'?'ler PDF':'edição interativa',book.format==='pdf'?'read PDF':'interactive edition'));
         el.title=el.getAttribute('aria-label');
         const label=document.createElement('span');label.className='vj-title';label.textContent=book.title;
         const dot=document.createElement('span');dot.className='vj-dot';dot.setAttribute('aria-hidden','true');
-        el.append(label,dot);el.addEventListener('click',()=>openBook(entry,el));bookNodes.push(el);
+        el.append(label,dot);el.addEventListener('click',()=>openBook(entry,el));
       } else el.setAttribute('aria-hidden','true');
       row.append(el);
     });
