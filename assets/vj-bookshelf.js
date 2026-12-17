@@ -43,7 +43,7 @@
   function showReader(token){
     if(token!==generation||!active||!dialog.open||!reader.hidden) return;
     clearTimeout(timer);
-    if(active.book.external){ location.assign(active.book.url); return; }
+    if(active.book.external){ const destination=active.book.url; dialog.close(); reset(); location.assign(destination); return; }
     if(flight){flight.cancel();flight=null;}
     stage.hidden=true;reader.hidden=false;external.hidden=false;
     const b=active.book;
