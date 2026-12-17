@@ -10,12 +10,13 @@
     nostalgia: {title:'Nenhum Traço de Nostalgia', format:'pdf', url:base+'nenhum-traco-de-nostalgia.pdf', color:'#632f30', h:94, w:1.24},
     quase: {title:'Quase Inteiro', format:'pdf', url:base+'quase-inteiro.pdf.pdf', color:'#304e58', h:88, w:1.13},
     infinito: {title:'O Infinito Não Cabe em Verso', format:'web', url:'infinito-nao-cabe-em-verso.html', color:'#34475b', h:98, w:1.31},
+    '125-dimensao': {title:'125ª Dimensão', format:'web', external:true, url:'https://125-dimensao.netlify.app/', color:'#394b50', h:93, w:1.18},
     serancia: {title:t('Serância','Serancia'), format:'web', external:true, url:'https://serancia.ozadiamusic.workers.dev/', color:'#694b32', h:91, w:1.17}
   };
   // Strings designate published books; arrays are decorative volumes awaiting future editions.
   const rows = [
     [['#3e4c43',83,.85],['#7c5134',92,.70],'nostalgia',['#3b454d',85,.91],['#645844',72,.69],'quase',['#654638',95,.78],['#34383f',79,.87]],
-    [['#514f3d',95,.92],'infinito',['#6e4540',77,.80],['#404b50',89,.75],['#8c6a42',83,.74],'serancia',['#384538',92,.88],['#57413a',74,.82]]
+    [['#514f3d',95,.92],'infinito',['#6e4540',77,.80],['#404b50',89,.75],['#8c6a42',83,.74],'serancia','125-dimensao',['#57413a',74,.82]]
   ];
   const dialog = document.getElementById('vj-bookshelf-dialog');
   const q = s => dialog.querySelector(s);
@@ -43,25 +44,31 @@
   function showReader(token){
     if(token!==generation||!active||!dialog.open||!reader.hidden) return;
     clearTimeout(timer);
-    if(active.book.external){ const destination=active.book.url; dialog.close(); reset(); location.assign(destination); return; }
+    if(active.book.external){
+      if(flight){flight.cancel();flight=null;}
+      external.hidden=false;skip.hidden=true;close.focus({preventScroll:true});return;
+    }
     if(flight){flight.cancel();flight=null;}
     stage.hidden=true;reader.hidden=false;external.hidden=false;
     const b=active.book;
     frame.title=b.title+' — '+t('leitura','reading');
     frame.src=b.url;
-    note.textContent=b.format==='pdf'?t('Se o PDF não aparecer no seu navegador, use “Abrir PDF”.','If the PDF does not display in your browser, use “Open PDF”.'):t('A edição interativa também pode ser aberta em uma nova aba.','The interactive edition can also be opened in a new tab.');
+    note.textContent=b.format==='pdf'?t('No celular ou se o PDF não aparecer, use “Abrir PDF” para ler em outra aba.','On mobile or if the PDF does not display, use “Open PDF” to read in a new tab.'):t('A edição interativa também pode ser aberta em uma nova aba.','The interactive edition can also be opened in a new tab.');
     close.focus({preventScroll:true});
   }
   function openBook(id,button){
     if(active) return;
     const book=catalog[id], source=document.querySelector('#'+id+' .plate img');
-    if(!source||typeof dialog.showModal!=='function'){location.href=book.url;return;}
+    if(typeof dialog.showModal!=='function'){location.href=book.url;return;}
     const origin=button.getBoundingClientRect();const token=++generation;
     active={book,button};title.textContent=book.title;
-    cover.src=source.getAttribute('src');cover.alt=source.alt||book.title;
+    if(source){cover.src=source.getAttribute('src');cover.alt=source.alt||book.title;}else{
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 425"><rect width="300" height="425" fill="#202a2d"/><rect x="15" y="15" width="270" height="395" fill="none" stroke="#bda77e"/><text x="150" y="205" fill="#f1ede1" font-family="Georgia" font-size="92" text-anchor="middle">125</text><text x="150" y="250" fill="#f1ede1" font-family="Georgia" font-size="24" text-anchor="middle">DIMENSÃO</text><text x="150" y="365" fill="#bda77e" font-family="Georgia" font-size="18" text-anchor="middle">Valdir Jr</text></svg>';
+      cover.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);cover.alt=book.title;
+    }
     external.href=book.url;external.textContent=book.format==='pdf'?t('Abrir PDF ↗','Open PDF ↗'):t('Abrir edição ↗','Open edition ↗');
-    external.hidden=true;stage.hidden=false;reader.hidden=true;
-    skip.textContent=t('Ler agora','Read now');
+    external.hidden=true;stage.hidden=false;reader.hidden=true;skip.hidden=false;
+    skip.textContent=book.external?t('Abrir edição','Open edition'):t('Ler agora','Read now');
     previousOverflow=document.documentElement.style.overflow;
     dialog.showModal();document.documentElement.style.overflow='hidden';
     button.classList.add('vj-out');close.focus({preventScroll:true});
@@ -86,6 +93,6 @@
     if(active){active.button.classList.remove('vj-out');document.documentElement.style.overflow=previousOverflow;const button=active.button;active=null;button.focus({preventScroll:true});}
   }
   close.addEventListener('click',()=>dialog.close());
-  skip.addEventListener('click',()=>showReader(generation));
+  skip.addEventListener('click',()=>{if(active?.book.external){external.hidden=false;external.click();skip.hidden=true;}else showReader(generation);});
   dialog.addEventListener('close',reset);
 })();
