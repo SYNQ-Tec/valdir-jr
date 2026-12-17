@@ -14,10 +14,11 @@
     serancia: {title:t('Serância','Serancia'), format:'web', external:true, url:'https://serancia.ozadiamusic.workers.dev/', color:'#694b32', h:91, w:1.17}
   };
   // Strings designate published books; arrays are decorative volumes awaiting future editions.
-  const rows = [
+  const originalRows = [
     [['#3e4c43',83,.85],['#7c5134',92,.70],'nostalgia',['#3b454d',85,.91],['#645844',72,.69],'quase',['#654638',95,.78],['#34383f',79,.87]],
     [['#514f3d',95,.92],'infinito',['#6e4540',77,.80],['#404b50',89,.75],['#8c6a42',83,.74],'serancia','125-dimensao',['#57413a',74,.82]]
   ];
+  const rows=originalRows.flatMap(row=>[row.slice(0,4),row.slice(4)]);
   const dialog = document.getElementById('vj-bookshelf-dialog');
   const q = s => dialog.querySelector(s);
   const title = q('.vj-book-heading'), cover = q('.vj-front img'), volume=q('.vj-volume');
@@ -47,7 +48,7 @@
     clearTimeout(timer);
     if(active.book.external){
       if(flight){flight.cancel();flight=null;}
-      location.assign(active.book.url);return;
+      const destination=active.book.url;dialog.close();location.assign(destination);return;
     }
     if(flight){flight.cancel();flight=null;}
     stage.hidden=true;reader.hidden=false;external.hidden=false;
@@ -74,6 +75,7 @@
     dialog.showModal();document.documentElement.style.overflow='hidden';
     button.classList.add('vj-out');close.focus({preventScroll:true});
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.classList.contains('motion-off');
+    if(book.external)timer=setTimeout(()=>showReader(token),2500);
     if(!reduced&&typeof volume.animate==='function'){
       const final=volume.getBoundingClientRect();
       const dx=origin.left+origin.width/2-(final.left+final.width/2),dy=origin.top+origin.height/2-(final.top+final.height/2);
@@ -85,8 +87,8 @@
         {transform:'translate(-50%,-50%) perspective(1000px) scale(1.04) rotateY(18deg)',offset:.82},
         {transform:'translate(-50%,-50%) perspective(1000px) rotateY(0deg)',offset:1}
       ],{duration:1150,easing:'cubic-bezier(.25,.7,.24,1)',fill:'both'});
-      flight.finished.then(()=>{if(token===generation&&active)timer=setTimeout(()=>showReader(token),1350);}).catch(()=>{});
-    }else timer=setTimeout(()=>showReader(token),1350);
+      flight.finished.then(()=>{if(token===generation&&active&&!book.external)timer=setTimeout(()=>showReader(token),1350);}).catch(()=>{});
+    }else if(!book.external)timer=setTimeout(()=>showReader(token),1350);
   }
   function reset(){
     ++generation;clearTimeout(timer);if(flight){flight.cancel();flight=null;}
