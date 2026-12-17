@@ -36,17 +36,18 @@
         el.title=el.getAttribute('aria-label');
         const label=document.createElement('span');label.className='vj-title';label.textContent=book.title;
         const dot=document.createElement('span');dot.className='vj-dot';dot.setAttribute('aria-hidden','true');
-        el.append(label,dot);el.addEventListener('click',()=>openBook(entry,el));
+        const hint=document.createElement('span');hint.className='vj-invite';hint.textContent=t('Abrir ↗','Open ↗');hint.setAttribute('aria-hidden','true');el.append(label,dot,hint);el.addEventListener('click',()=>openBook(entry,el));
       } else el.setAttribute('aria-hidden','true');
       row.append(el);
     });
   });
+  const intro=root.querySelector('.vj-intro p');if(intro)intro.textContent=t('Cada lombada guarda um universo. Escolha uma obra, retire-a da estante e descubra o que existe além da capa.','Every spine holds a world. Choose a book, lift it from the shelf and discover what lies beyond its cover.');
   function showReader(token){
     if(token!==generation||!active||!dialog.open||!reader.hidden) return;
     clearTimeout(timer);
     if(active.book.external){
       if(flight){flight.cancel();flight=null;}
-      external.hidden=false;skip.hidden=true;close.focus({preventScroll:true});return;
+      location.assign(active.book.url);return;
     }
     if(flight){flight.cancel();flight=null;}
     stage.hidden=true;reader.hidden=false;external.hidden=false;
@@ -67,7 +68,7 @@
       cover.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);cover.alt=book.title;
     }
     external.href=book.url;external.textContent=book.format==='pdf'?t('Abrir PDF ↗','Open PDF ↗'):t('Abrir edição ↗','Open edition ↗');
-    external.hidden=true;stage.hidden=false;reader.hidden=true;skip.hidden=false;
+    external.hidden=!book.external;stage.hidden=false;reader.hidden=true;skip.hidden=false;
     skip.textContent=book.external?t('Abrir edição','Open edition'):t('Ler agora','Read now');
     previousOverflow=document.documentElement.style.overflow;
     dialog.showModal();document.documentElement.style.overflow='hidden';
@@ -93,6 +94,6 @@
     if(active){active.button.classList.remove('vj-out');document.documentElement.style.overflow=previousOverflow;const button=active.button;active=null;button.focus({preventScroll:true});}
   }
   close.addEventListener('click',()=>dialog.close());
-  skip.addEventListener('click',()=>{if(active?.book.external){external.hidden=false;external.click();skip.hidden=true;}else showReader(generation);});
+  skip.addEventListener('click',()=>{showReader(generation);});
   dialog.addEventListener('close',reset);
 })();
