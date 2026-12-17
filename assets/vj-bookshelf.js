@@ -10,7 +10,7 @@
     nostalgia: {title:'Nenhum Traço de Nostalgia', format:'pdf', url:base+'nenhum-traco-de-nostalgia.pdf', color:'#632f30', h:94, w:1.24},
     quase: {title:'Quase Inteiro', format:'pdf', url:base+'quase-inteiro.pdf.pdf', color:'#304e58', h:88, w:1.13},
     infinito: {title:'O Infinito Não Cabe em Verso', format:'web', url:'infinito-nao-cabe-em-verso.html', color:'#34475b', h:98, w:1.31},
-    serancia: {title:t('Serância','Serancia'), format:'web', url:'https://serancia.ozadiamusic.workers.dev/', color:'#694b32', h:91, w:1.17}
+    serancia: {title:t('Serância','Serancia'), format:'web', external:true, url:'https://serancia.ozadiamusic.workers.dev/', color:'#694b32', h:91, w:1.17}
   };
   // Strings designate published books; arrays are decorative volumes awaiting future editions.
   const rows = [
@@ -43,6 +43,7 @@
   function showReader(token){
     if(token!==generation||!active||!dialog.open||!reader.hidden) return;
     clearTimeout(timer);
+    if(active.book.external){ location.assign(active.book.url); return; }
     if(flight){flight.cancel();flight=null;}
     stage.hidden=true;reader.hidden=false;external.hidden=false;
     const b=active.book;
