@@ -44,3 +44,29 @@
 @media(max-width:500px){#estante .vj-case{padding:8px}#estante .vj-row{height:215px;padding:18px 5px 0}#estante .vj-title{font-size:11px}#vj-bookshelf-dialog .vj-volume{width:min(66vw,32vh)}#vj-bookshelf-dialog h2{flex-basis:100%}#vj-bookshelf-dialog .vj-toolbar{gap:7px}}
 @media(prefers-reduced-motion:reduce){#estante button.vj-spine{transition:none}}
 .motion-off #estante button.vj-spine{transition:none}
+
+/* Editorial gallery — monochrome architecture, restrained book accents. */
+#estante{background:radial-gradient(ellipse at 50% 0%,#414344 0%,#242729 43%,#171c1e 85%);color:#f1ede1;border-block:1px solid #ffffff20}
+#estante .vj-intro{max-width:940px;margin-bottom:36px;border-top:1px solid #ffffff45;padding-top:25px}
+#estante .vj-intro::before{content:"01 — BIBLIOTECA";display:block;font:600 10px/1.5 system-ui,sans-serif;letter-spacing:.24em;margin-bottom:20px;color:#bcbdbb}
+html[lang^="en"] #estante .vj-intro::before{content:"01 — LIBRARY"}
+#estante .vj-intro p{max-width:650px;color:#d4d2cc}
+#estante .vj-case{max-width:940px;padding:clamp(8px,2vw,22px);border:1px solid #858686;border-radius:0;background:repeating-linear-gradient(90deg,#ffffff04 0 1px,transparent 1px 11px),linear-gradient(90deg,#252728,#565859 8%,#343637 50%,#515354 94%,#242627);box-shadow:0 35px 70px #0008,inset 0 1px 0 #ffffff50}
+#estante .vj-row{height:clamp(215px,29vw,300px);background:radial-gradient(ellipse at 50% 0%,#ffffff22,transparent 70%),linear-gradient(#141617,#343637 70%,#17191a);gap:clamp(3px,.7vw,10px)}
+#estante .vj-row:before{background:linear-gradient(90deg,transparent,#f1ede180,transparent);box-shadow:0 4px 25px 5px #ffffff18}
+#estante .vj-ledge{background:linear-gradient(#666869,#343637);border-top:1px solid #a6a7a7;border-bottom:3px solid #202223}
+#estante .vj-stock{filter:grayscale(1);opacity:.48}
+#estante button.vj-spine{filter:saturate(.28);color:#f4efe3;box-shadow:3px 4px 9px #000b,inset 1px 0 3px #fff5;transition:transform .35s cubic-bezier(.2,.7,.2,1),filter .35s,box-shadow .35s}
+#estante button.vj-spine:hover,#estante button.vj-spine:focus-visible{transform:translateY(-16px) rotate(-2deg);filter:saturate(.75) brightness(1.25);box-shadow:0 0 22px #eee9dc40,6px 12px 18px #0009;outline-color:#f1ede1}
+#estante .vj-dot{background:#eee9dc;box-shadow:0 0 9px #ffffff65}
+#estante .vj-spine[data-format="web"] .vj-dot{background:transparent;border-color:#eee9dc}
+#estante .vj-invite{position:absolute;bottom:5px;left:0;right:0;font:600 9px/1 system-ui,sans-serif;text-align:center;opacity:0;transition:opacity .2s;white-space:nowrap}
+#estante button:hover .vj-invite,#estante button:focus-visible .vj-invite{opacity:1}
+#estante .vj-note{color:#c6c6c2}
+#vj-bookshelf-dialog{background:#171c1ef5}
+#vj-bookshelf-dialog .vj-toolbar,#vj-bookshelf-dialog .vj-reader-note{background:#202324}
+#vj-bookshelf-dialog .vj-stage{background:radial-gradient(ellipse,#ffffff16,transparent 65%)}
+@media(hover:none){#estante .vj-invite{opacity:1}}
+@media(max-width:500px){#estante .vj-row{height:215px}#estante .vj-invite{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#estante button.vj-spine,#estante .vj-invite{transition:none}}
+.motion-off #estante button.vj-spine,.motion-off #estante .vj-invite{transition:none}
