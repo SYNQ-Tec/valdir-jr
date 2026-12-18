@@ -199,7 +199,9 @@
   for (const a of picker?.querySelectorAll('a[lang]') || []) {
     const language = a.lang.startsWith('pt') ? 'Português' : 'English';
     a.setAttribute('aria-label',language);
-    a.textContent = a.lang.startsWith('pt') ? 'PT' : 'EN';
+    const flag = a.querySelector('svg');
+    const abbreviation = document.createTextNode(a.lang.startsWith('pt') ? 'PT' : 'EN');
+    a.replaceChildren(...(flag ? [flag, abbreviation] : [abbreviation]));
   }
   hero.classList.add('vj-hero');
   document.body.classList.add('vj-vitrine');
