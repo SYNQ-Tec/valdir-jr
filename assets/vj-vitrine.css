@@ -73,7 +73,7 @@
 .vj-vitrine .vj-feature-description{margin:.4rem 0 .55rem;font-size:.9rem}
 }
 
-.vj-feature-cover.vj-puppies img{object-fit:cover;object-position:50% 47%}
+.vj-feature-cover.vj-puppies{background:#000}.vj-feature-cover.vj-puppies img{object-fit:contain;object-position:center}.vj-latido-cover-link{position:absolute;inset:0;display:block}.vj-latido-cover-link:focus-visible{outline:2px solid #f1e0b5;outline-offset:-4px}.vj-latido-arts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.65rem,2vw,1.3rem);margin:0;align-items:center;max-width:650px}.vj-latido-arts img{width:100%;height:auto;box-shadow:0 10px 24px #0003}.vj-latido-arts a{display:block}.vj-latido-arts a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
 
 /* 125ª Dimensão — capa homologada R43.1; preservar proporção e assinatura. */
 .vj-feature-cover.vj-125-cover{background:#050708}
