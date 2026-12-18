@@ -74,3 +74,14 @@
 }
 
 .vj-feature-cover.vj-puppies img{object-fit:cover;object-position:50% 47%}
+
+/* 125ª Dimensão — capa homologada R43.1; preservar proporção e assinatura. */
+.vj-feature-cover.vj-125-cover{background:#050708}
+.vj-feature-cover.vj-125-cover img{object-fit:contain;object-position:center}
+.vj-125-art-link{position:absolute;inset:0;display:block}
+.vj-125-art-link:focus-visible{outline:2px solid #f4e5ba;outline-offset:-3px}
+[id="125-dimensao"] .vj-125-plate{min-height:0;padding:clamp(20px,4vw,42px);background:#202a2d;color:#f1ede1;display:grid;gap:1rem}
+[id="125-dimensao"] .vj-125-plate::before,[id="125-dimensao"] .vj-125-plate::after{display:none}
+[id="125-dimensao"] .vj-125-plate>a{display:block;width:min(100%,330px)}
+[id="125-dimensao"] .vj-125-plate img{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;transform:none;box-shadow:0 12px 24px #0006}
+[id="125-dimensao"] .vj-125-plate .facts{margin:0;width:100%}
