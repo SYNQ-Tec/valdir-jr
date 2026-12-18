@@ -12,12 +12,12 @@
   const books = [
     {id:'quase', title:'Quase Inteiro', type:t('Poesia · PDF gratuito','Poetry · Free PDF in Portuguese'), desc:t('Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.','Sixty-two poems about the distance between who we are and who we want to be.'), url:link('quase','a.button'), action:t('Ler o PDF','Read the PDF')},
     {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t('Sonetos · PDF gratuito','Sonnets · Free PDF in Portuguese'), desc:t('Trinta e dois sonetos sobre identidade, cidade e o que o tempo não devolve.','Thirty-two sonnets about identity, the city and what time never gives back.'), url:link('nostalgia','a.button'), action:t('Ler o PDF','Read the PDF')},
-    {id:'latido', title:'Antes do Primeiro Latido', type:t('Quadrinhos · Episódio-piloto gratuito','Comics · Free pilot episode'), desc:t('Dois irmãos, um primeiro lar e um mundo visto à altura de quatro patas.','Two siblings, a first home and a world seen from the height of four paws.'), image:'https://synq-tec.github.io/antes-do-primeiro-latido/assets/5163187f5f47918e5bd49a9327ae35c46a3862956b63e31132c97e7e59132b14.png', url:'https://synq-tec.github.io/antes-do-primeiro-latido/', action:t('Ler o episódio-piloto','Read the pilot episode')},
+    {id:'latido', title:'Antes do Primeiro Latido', type:t('Quadrinhos · Episódio-piloto gratuito','Comics · Free pilot episode'), desc:t('Dois irmãos, um primeiro lar e um mundo visto à altura de quatro patas.','Two siblings, a first home and a world seen from the height of four paws.'), imageAlt:t('Pitchula e Pakato, ainda filhotes, aconchegados juntos numa caixa','Pitchula and Pakato snuggled in a box as puppies'), image:'https://synq-tec.github.io/antes-do-primeiro-latido/assets/8db591d57ba82c57963ba07ace833a360b3dd99db47c4435536b8aa8ddc32599.jpg', url:'https://synq-tec.github.io/antes-do-primeiro-latido/', action:t('Ler o episódio-piloto','Read the pilot episode')},
     {id:'serancia', title:t('Serância','Serancia'), type:t('Quadrinhos interativos · Estação 01','Interactive comics · Station 01'), desc:t('Manchester, 1830. Siga o Errante por uma cidade em transformação.','Manchester, 1830. Follow the Wanderer through a city in transformation.'), url:link('serancia','a.button'), action:t('Abrir Estação 01','Open Station 01')},
-    {id:'125-dimensao', title:'125ª Dimensão', type:t('Experiência literária · Acesso gratuito','Literary experience · Free access'), desc:t('Três livros de poemas se cruzam e dão origem a uma quarta narrativa.','Three books of poems intersect to reveal a fourth narrative.'), url:link('125-dimensao','a.button'), action:t('Iniciar a jornada','Begin the journey')},
+    {id:'125-dimensao', typographic:true, title:'125ª Dimensão', type:t('Experiência literária · Acesso gratuito','Literary experience · Free access'), desc:t('Três livros de poemas se cruzam e dão origem a uma quarta narrativa.','Three books of poems intersect to reveal a fourth narrative.'), url:link('125-dimensao','a.button'), action:t('Iniciar a jornada','Begin the journey')},
     {id:'infinito', title:'O Infinito Não Cabe em Verso', type:t('Poesia interativa · 30 poemas','Interactive poetry · 30 poems in Portuguese'), desc:t('Trinta poemas entre vestígios da cidade, marcas do tempo e novas saídas.','Thirty poems through traces of the city, the marks of time and new ways forward.'), url:link('infinito','a.button'), action:t('Abrir edição interativa','Open the interactive edition')}
   ].filter(book => book.url);
-  for (const book of books) book.image ||= local(book.id);
+  for (const book of books) if (!book.typographic) book.image ||= local(book.id);
   if (books.length < 5) return;
 
   const el = (tag, cls, value) => {
@@ -54,7 +54,7 @@
     const item = el('li');
     const a = el('a');
     setHref(a,book.url);
-    a.append(el('strong','',book.title),el('span','',book.type),el('span','vj-catalog-action',book.action+' ↗'));
+    a.append(el('strong','',book.title),el('span','',book.type),el('span','vj-catalog-action',book.action+(new URL(book.url, document.baseURI).origin === location.origin ? ' →' : ' ↗')));
     item.append(a);
     list.append(item);
   }
@@ -106,6 +106,8 @@
     description.textContent = book.desc;
     read.textContent = book.action;
     setHref(read,book.url);
+    cover.classList.toggle('vj-puppies',book.id === 'latido');
+    coverArt.alt = book.imageAlt || '';
     coverText.textContent = book.title;
     coverText.hidden = Boolean(book.image);
     coverArt.hidden = !book.image;
