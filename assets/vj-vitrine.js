@@ -219,6 +219,7 @@
   actions.append(shelfLink);
   copy.append(actions);
   const tools = el('details','vj-preferences');
+  tools.open = true;
   tools.append(el('summary','vj-quiet',t('Som e movimento','Sound and motion')));
   if (discover) {
     discover.textContent = t('Comece por um poema','Start with a poem');
