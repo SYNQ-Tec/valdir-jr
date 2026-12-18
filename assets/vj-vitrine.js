@@ -1,0 +1,208 @@
+(() => {
+  'use strict';
+  const hero = document.querySelector('main > .hero');
+  const shelf = hero?.querySelector('#estante');
+  const copy = hero?.querySelector('h1')?.parentElement;
+  if (!hero || !shelf || !copy || typeof HTMLDialogElement === 'undefined' || !('showModal' in HTMLDialogElement.prototype)) return;
+
+  const en = document.documentElement.lang.toLowerCase().startsWith('en');
+  const t = (pt, english) => en ? english : pt;
+  const local = id => document.getElementById(id)?.querySelector('.plate img')?.getAttribute('src');
+  const link = (id, anchor) => document.getElementById(id)?.querySelector(anchor)?.getAttribute('href');
+  const books = [
+    {id:'quase', title:'Quase Inteiro', type:t('Poesia · PDF gratuito','Poetry · Free PDF in Portuguese'), desc:t('Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.','Sixty-two poems about the distance between who we are and who we want to be.'), url:link('quase','a.button'), action:t('Ler o PDF','Read the PDF')},
+    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t('Sonetos · PDF gratuito','Sonnets · Free PDF in Portuguese'), desc:t('Trinta e dois sonetos sobre identidade, cidade e o que o tempo não devolve.','Thirty-two sonnets about identity, the city and what time never gives back.'), url:link('nostalgia','a.button'), action:t('Ler o PDF','Read the PDF')},
+    {id:'latido', title:'Antes do Primeiro Latido', type:t('Quadrinhos · Episódio-piloto gratuito','Comics · Free pilot episode'), desc:t('Dois irmãos, um primeiro lar e um mundo visto à altura de quatro patas.','Two siblings, a first home and a world seen from the height of four paws.'), image:'https://synq-tec.github.io/antes-do-primeiro-latido/assets/5163187f5f47918e5bd49a9327ae35c46a3862956b63e31132c97e7e59132b14.png', url:'https://synq-tec.github.io/antes-do-primeiro-latido/', action:t('Ler o episódio-piloto','Read the pilot episode')},
+    {id:'serancia', title:t('Serância','Serancia'), type:t('Quadrinhos interativos · Estação 01','Interactive comics · Station 01'), desc:t('Manchester, 1830. Siga o Errante por uma cidade em transformação.','Manchester, 1830. Follow the Wanderer through a city in transformation.'), url:link('serancia','a.button'), action:t('Abrir Estação 01','Open Station 01')},
+    {id:'125-dimensao', title:'125ª Dimensão', type:t('Experiência literária · Acesso gratuito','Literary experience · Free access'), desc:t('Três livros de poemas se cruzam e dão origem a uma quarta narrativa.','Three books of poems intersect to reveal a fourth narrative.'), url:link('125-dimensao','a.button'), action:t('Iniciar a jornada','Begin the journey')},
+    {id:'infinito', title:'O Infinito Não Cabe em Verso', type:t('Poesia interativa · 30 poemas','Interactive poetry · 30 poems in Portuguese'), desc:t('Trinta poemas entre vestígios da cidade, marcas do tempo e novas saídas.','Thirty poems through traces of the city, the marks of time and new ways forward.'), url:link('infinito','a.button'), action:t('Abrir edição interativa','Open the interactive edition')}
+  ].filter(book => book.url);
+  for (const book of books) book.image ||= local(book.id);
+  if (books.length < 5) return;
+
+  const el = (tag, cls, value) => {
+    const element = document.createElement(tag);
+    if (cls) element.className = cls;
+    if (value != null) element.textContent = value;
+    return element;
+  };
+  const button = (cls, label, action) => {
+    const result = el('button', cls, label);
+    result.type = 'button';
+    result.addEventListener('click', action);
+    return result;
+  };
+  const setHref = (a, url) => {
+    a.href = url;
+    if (new URL(url, document.baseURI).origin !== location.origin) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    } else {
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+    }
+  };
+  const catalog = el('dialog','vj-catalog');
+  catalog.setAttribute('aria-labelledby','vj-catalog-heading');
+  const ch = el('div','vj-catalog-head');
+  const title = el('h2','',t('Estante','Bookshelf'));
+  title.id = 'vj-catalog-heading';
+  const close = button('vj-quiet',t('Fechar ×','Close ×'),() => catalog.close());
+  ch.append(title,close);
+  const list = el('ul','vj-catalog-list');
+  for (const book of books) {
+    const item = el('li');
+    const a = el('a');
+    setHref(a,book.url);
+    a.append(el('strong','',book.title),el('span','',book.type),el('span','vj-catalog-action',book.action+' ↗'));
+    item.append(a);
+    list.append(item);
+  }
+  const archiveLink = el('a','vj-archive-link',t('Sobre as edições ↓','About the editions ↓'));
+  archiveLink.href = '#obras';
+  archiveLink.addEventListener('click',() => catalog.close());
+  catalog.append(ch,list,archiveLink);
+  document.body.append(catalog);
+
+  const feature = el('section','vj-feature');
+  feature.setAttribute('aria-label',t('Em destaque','Featured'));
+  const frame = el('div','vj-feature-frame');
+  const cover = el('div','vj-feature-cover');
+  const coverArt = el('img');
+  coverArt.alt = '';
+  coverArt.decoding = 'async';
+  const coverText = el('span','vj-cover-letter');
+  coverText.setAttribute('aria-hidden','true');
+  coverArt.addEventListener('error',() => { coverArt.hidden = true; coverText.hidden = false; });
+  cover.append(coverArt,coverText);
+  const details = el('div','vj-feature-body');
+  const kind = el('div','vj-feature-kind');
+  const heading = el('h2','vj-feature-title');
+  const description = el('p','vj-feature-description');
+  const read = el('a','vj-primary');
+  details.append(kind,heading,description,read);
+  frame.append(cover,details);
+  const controls = el('div','vj-feature-controls');
+  const prefersLess = matchMedia('(prefers-reduced-motion: reduce)');
+  let paused = prefersLess.matches, timer;
+  let manualPause = false, active = 0;
+  const order = books.slice();
+  for (let i = order.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [order[i],order[j]] = [order[j],order[i]];
+  }
+  const count = el('span','vj-feature-count');
+  const stop = () => { clearTimeout(timer); timer = undefined; };
+  const schedule = () => {
+    stop();
+    if (!paused && !document.hidden && !catalog.open && !document.getElementById('reader')?.open && !document.body.classList.contains('vj-archive')) {
+      timer = setTimeout(() => move(1),12000);
+    }
+  };
+  const paint = () => {
+    const book = order[active];
+    kind.textContent = book.type;
+    heading.textContent = book.title;
+    description.textContent = book.desc;
+    read.textContent = book.action;
+    setHref(read,book.url);
+    coverText.textContent = book.title;
+    coverText.hidden = Boolean(book.image);
+    coverArt.hidden = !book.image;
+    if (book.image) coverArt.src = book.image;
+    else coverArt.removeAttribute('src');
+    count.textContent = String(active+1).padStart(2,'0')+' / '+String(books.length).padStart(2,'0');
+    details.setAttribute('aria-live',paused ? 'polite' : 'off');
+  };
+  const move = dir => { active = (active+dir+order.length)%order.length; paint(); schedule(); };
+  const prev = button('vj-quiet','‹',() => { manualPause = paused = true; label(); move(-1); });
+  const next = button('vj-quiet','›',() => { manualPause = paused = true; label(); move(1); });
+  prev.setAttribute('aria-label',t('Obra anterior','Previous work'));
+  next.setAttribute('aria-label',t('Próxima obra','Next work'));
+  const toggle = button('vj-quiet vj-rotation','',() => {
+    paused = !paused;
+    manualPause = paused;
+    label();
+    schedule();
+  });
+  const label = () => {
+    toggle.textContent = paused ? t('Retomar','Resume') : t('Pausar','Pause');
+    toggle.setAttribute('aria-label',paused ? t('Retomar rotação','Resume rotation') : t('Pausar rotação','Pause rotation'));
+    details.setAttribute('aria-live',paused ? 'polite' : 'off');
+  };
+  controls.append(prev,next,count,toggle);
+  const openShelf = (trigger) => {
+    if (catalog.open) return;
+    const origin = trigger || document.activeElement;
+    stop();
+    catalog.showModal();
+    close.focus();
+    catalog.addEventListener('close',() => {
+      if (origin?.getClientRects().length) origin.focus({preventScroll:true});
+      if (location.hash === '#estante') history.replaceState(null,'',location.pathname+location.search);
+      schedule();
+    },{once:true});
+  };
+  const shelfLink = button('vj-quiet vj-shelf-link',t('Todas as obras','All works'),event => openShelf(event.currentTarget));
+  shelfLink.setAttribute('aria-haspopup','dialog');
+  shelfLink.setAttribute('aria-controls','vj-live-catalog');
+  catalog.id = 'vj-live-catalog';
+  controls.append(shelfLink);
+  feature.append(frame,controls);
+  shelf.replaceWith(feature);
+  copy.classList.add('vj-intro-copy');
+  for (const br of copy.querySelectorAll('h1 br, p br')) br.after(document.createTextNode(' '));
+  hero.classList.add('vj-hero');
+  document.body.classList.add('vj-vitrine');
+
+  const archive = [...document.querySelectorAll('header nav a[href^="#"]')];
+  for (const a of archive) {
+    if (a.hash === '#obras' || a.hash === '#estante') {
+      if(a.hash === '#obras') { a.textContent = t('Obras','Works'); a.href = '#estante'; }
+      else a.classList.add('vj-redundant');
+      a.addEventListener('click',event => {event.preventDefault();openShelf(a);});
+    }
+  }
+  const heroEntry = copy.querySelector('a[href="#obras"]');
+  if (heroEntry) heroEntry.hidden = true;
+  const discover = document.getElementById('discover');
+  if (discover) {
+    discover.textContent = t('Comece por um poema','Start with a poem');
+    discover.classList.add('vj-primary');
+    discover.addEventListener('click',stop);
+    document.getElementById('reader')?.addEventListener('close',schedule);
+    const tools = el('details','vj-preferences');
+    tools.append(el('summary','vj-quiet',t('Som e movimento','Sound and motion')));
+    for(const control of copy.querySelectorAll('.sound-controls, .sensory-tools')) tools.append(control);
+    const actions = el('div','vj-intro-actions');
+    actions.append(discover,tools);
+    copy.append(actions);
+  }
+  for (const a of archive) {
+    if (['#125-dimensao','#serancia'].includes(a.hash)) a.classList.add('vj-archive-nav');
+  }
+  const route = () => {
+    const id = location.hash.slice(1);
+    const target = id && document.getElementById(id);
+    const show = !!target && !hero.contains(target);
+    document.body.classList.toggle('vj-archive',show);
+    if (show) requestAnimationFrame(() => target.scrollIntoView());
+    else if (!id) window.scrollTo({top:0,behavior:'instant'});
+    if (id === 'estante') openShelf(shelfLink);
+    schedule();
+  };
+  window.addEventListener('hashchange',route);
+  document.addEventListener('visibilitychange',schedule);
+  feature.addEventListener('pointerenter',stop);
+  feature.addEventListener('pointerleave',schedule);
+  frame.addEventListener('focusin',() => { if (!paused) { paused=true; label(); stop(); } });
+  prefersLess.addEventListener('change',event => { if (event.matches || !manualPause) { paused=event.matches; label(); schedule(); } });
+  document.getElementById('motion')?.addEventListener('click',() => {
+    if (document.documentElement.classList.contains('motion-off') || document.getElementById('motion').getAttribute('aria-pressed') === 'true') {
+      paused=true; manualPause=true; label(); stop();
+    }
+  });
+  paint();
+  label();
+  route();
+})();
