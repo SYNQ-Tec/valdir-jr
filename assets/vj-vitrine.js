@@ -68,13 +68,9 @@
   feature.setAttribute('aria-label',t('Em destaque','Featured'));
   const frame = el('div','vj-feature-frame');
   const cover = el('div','vj-feature-cover');
-  const coverArt = el('img');
-  coverArt.alt = '';
-  coverArt.decoding = 'async';
   const coverText = el('span','vj-cover-letter');
   coverText.setAttribute('aria-hidden','true');
-  coverArt.addEventListener('error',() => { coverArt.hidden = true; coverText.hidden = false; });
-  cover.append(coverArt,coverText);
+  cover.append(coverText);
   const details = el('div','vj-feature-body');
   const kind = el('div','vj-feature-kind');
   const heading = el('h2','vj-feature-title');
@@ -107,12 +103,21 @@
     read.textContent = book.action;
     setHref(read,book.url);
     cover.classList.toggle('vj-puppies',book.id === 'latido');
-    coverArt.alt = book.imageAlt || '';
     coverText.textContent = book.title;
     coverText.hidden = Boolean(book.image);
-    coverArt.hidden = !book.image;
-    if (book.image) coverArt.src = book.image;
-    else coverArt.removeAttribute('src');
+    cover.replaceChildren(coverText);
+    if (book.image) {
+      const art = el('img');
+      art.alt = book.imageAlt || '';
+      art.decoding = 'async';
+      art.addEventListener('error', () => {
+        if (art.parentNode !== cover) return;
+        art.remove();
+        coverText.hidden = false;
+      });
+      art.src = book.image;
+      cover.prepend(art);
+    }
     count.textContent = String(active+1).padStart(2,'0')+' / '+String(books.length).padStart(2,'0');
     details.setAttribute('aria-live',paused ? 'polite' : 'off');
   };
