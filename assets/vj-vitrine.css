@@ -73,4 +73,4 @@
 .vj-vitrine .vj-feature-description{margin:.4rem 0 .55rem;font-size:.9rem}
 }
 
-.vj-feature-cover.vj-puppies img{object-fit:contain}
+.vj-feature-cover.vj-puppies img{object-fit:cover;object-position:50% 47%}

@@ -1,13 +1,8 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Leitura gratuita | Valdir Jr</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#1b1d1f;color:#f5f3ed;font:16px/1.45 system-ui,sans-serif}header,main{max-width:840px;margin:auto;padding:1rem}header{padding-bottom:0}h1{font:normal clamp(26px,6vw,44px)/1.1 Georgia,serif;margin:.65rem 0 .15rem}a{color:inherit;text-underline-offset:.22em}button,input{font:inherit}button{background:#333638;color:#fff;border:1px solid #8f9497;border-radius:.3rem;min-height:44px;padding:.45rem .75rem;cursor:pointer}button:disabled{opacity:.55;cursor:default}:focus-visible{outline:2px solid currentColor;outline-offset:3px}.bar{display:flex;flex-wrap:wrap;align-items:center;gap:.65rem;margin:.5rem 0 .8rem}.bar label{white-space:nowrap}.bar input{background:#eee;color:#141414;border:1px solid #777;border-radius:.25rem;padding:.45rem;width:4.5em;text-align:center}#status{min-height:1.5em;margin:.3rem 0 .6rem}#page{margin:auto;background:white;color:#101010;box-shadow:0 0 20px #0007;max-width:100%}canvas{display:block;width:100%;height:auto}details{margin:1rem 0}summary{min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:.22em}pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#141414;background:#f1efea;padding:1rem;font:1rem/1.55 Georgia,serif}#download{display:inline-flex;align-items:center;min-height:44px}[hidden]{display:none!important}
-</style>
-<script type="module" src="assets/vj-pdf-reader.js"></script>
-</head><body><header><a id="back" href="./">← Voltar ao site</a><h1 id="book">Leitura gratuita</h1><span>Valdir Jr</span></header>
-<main><form id="controls" class="bar" hidden><button type="button" id="previous">Anterior</button><label for="number" id="number-label">Página</label><input type="number" min="1" max="1" value="1" id="number" inputmode="numeric" required><span id="total"></span><button type="button" id="next">Próxima</button></form>
-<p id="status" role="status">Carregando a edição…</p><button type="button" id="retry" hidden>Tentar novamente</button>
-<figure id="page" hidden><canvas id="canvas" role="img"></canvas></figure>
-<details id="transcript" hidden><summary id="transcript-label">Mostrar texto selecionável da página</summary><pre id="selectable"></pre></details>
-<a id="download" rel="noopener" hidden>Baixar PDF</a><noscript>Ative o JavaScript para usar o leitor no navegador.</noscript></main></body></html>
+<title>Leitura | Valdir Jr</title><script>
+const query = new URLSearchParams(location.search);
+const slug = query.get('obra');
+const page = query.get('lang') === 'en' ? './en.html' : './';
+location.replace(page + (['quase','nostalgia'].includes(slug) ? '#ler-'+slug : '#obras'));
+</script></head><body><p><a href="./#ler-quase">Ler Quase Inteiro</a></p><p><a href="./#ler-nostalgia">Ler Nenhum Traço de Nostalgia</a></p></body></html>

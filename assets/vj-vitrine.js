@@ -10,8 +10,8 @@
   const local = id => document.getElementById(id)?.querySelector('.plate img')?.getAttribute('src');
   const link = (id, anchor) => document.getElementById(id)?.querySelector(anchor)?.getAttribute('href');
   const books = [
-    {id:'quase', title:'Quase Inteiro', type:t('Poesia · PDF gratuito','Poetry · Free PDF in Portuguese'), desc:t('Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.','Sixty-two poems about the distance between who we are and who we want to be.'), url:link('quase','a.button'), action:t('Ler o PDF','Read the PDF')},
-    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t('Sonetos · PDF gratuito','Sonnets · Free PDF in Portuguese'), desc:t('Trinta e dois sonetos sobre identidade, cidade e o que o tempo não devolve.','Thirty-two sonnets about identity, the city and what time never gives back.'), url:link('nostalgia','a.button'), action:t('Ler o PDF','Read the PDF')},
+    {id:'quase', title:'Quase Inteiro', type:t('Poesia · Seleção para leitura','Poetry · Selected poems'), desc:t('Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.','Sixty-two poems about the distance between who we are and who we want to be.'), url:link('quase','a.button'), action:t('Ler poemas da obra','Read selected poems')},
+    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t('Sonetos · Seleção para leitura','Sonnets · Selected readings'), desc:t('Trinta e dois sonetos sobre identidade, cidade e o que o tempo não devolve.','Thirty-two sonnets about identity, the city and what time never gives back.'), url:link('nostalgia','a.button'), action:t('Ler sonetos da obra','Read selected sonnets')},
     {id:'latido', title:'Antes do Primeiro Latido', type:t('Quadrinhos · Episódio-piloto gratuito','Comics · Free pilot episode'), desc:t('Dois irmãos, um primeiro lar e um mundo visto à altura de quatro patas.','Two siblings, a first home and a world seen from the height of four paws.'), imageAlt:t('Pitchula e Pakato, ainda filhotes, aconchegados juntos numa caixa','Pitchula and Pakato snuggled in a box as puppies'), image:'https://synq-tec.github.io/antes-do-primeiro-latido/assets/8db591d57ba82c57963ba07ace833a360b3dd99db47c4435536b8aa8ddc32599.jpg', url:'https://synq-tec.github.io/antes-do-primeiro-latido/', action:t('Ler o episódio-piloto','Read the pilot episode')},
     {id:'serancia', title:t('Serância','Serancia'), type:t('Quadrinhos interativos · Estação 01','Interactive comics · Station 01'), desc:t('Manchester, 1830. Siga o Errante por uma cidade em transformação.','Manchester, 1830. Follow the Wanderer through a city in transformation.'), url:link('serancia','a.button'), action:t('Abrir Estação 01','Open Station 01')},
     {id:'125-dimensao', typographic:true, title:'125ª Dimensão', type:t('Experiência literária · Acesso gratuito','Literary experience · Free access'), desc:t('Três livros de poemas se cruzam e dão origem a uma quarta narrativa.','Three books of poems intersect to reveal a fourth narrative.'), url:link('125-dimensao','a.button'), action:t('Iniciar a jornada','Begin the journey')},
@@ -54,11 +54,14 @@
     const item = el('li');
     const a = el('a');
     setHref(a,book.url);
+    if (book.url.startsWith('#ler-')) a.addEventListener('click',event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) catalog.close();
+    });
     a.append(el('strong','',book.title),el('span','',book.type),el('span','vj-catalog-action',book.action+(new URL(book.url, document.baseURI).origin === location.origin ? ' →' : ' ↗')));
     item.append(a);
     list.append(item);
   }
-  const archiveLink = el('a','vj-archive-link',t('Sobre as edições ↓','About the editions ↓'));
+  const archiveLink = el('a','vj-archive-link',t('Sinopses e fichas das obras ↓','Synopses and book details ↓'));
   archiveLink.href = '#obras';
   archiveLink.addEventListener('click',() => catalog.close());
   catalog.append(ch,list,archiveLink);
@@ -145,7 +148,7 @@
     catalog.showModal();
     close.focus();
     catalog.addEventListener('close',() => {
-      if (origin?.getClientRects().length) origin.focus({preventScroll:true});
+      if (!document.getElementById('reader')?.open && origin?.getClientRects().length) origin.focus({preventScroll:true});
       if (location.hash === '#estante') history.replaceState(null,'',location.pathname+location.search);
       schedule();
     },{once:true});
@@ -199,6 +202,9 @@
     schedule();
   };
   window.addEventListener('hashchange',route);
+  document.addEventListener('click',event => {
+    if(event.target.closest?.('a[href^="#ler-"]')) stop();
+  });
   document.addEventListener('visibilitychange',schedule);
   feature.addEventListener('pointerenter',stop);
   feature.addEventListener('pointerleave',schedule);
