@@ -1,7 +1,9 @@
 const $ = id => document.getElementById(id);
-const panel = $('edicao-ilustrada');
+const panel = $('leitura');
+const stage = $('qi-stage');
+const pageSelect = $('qi-page');
 const canvas = $('qi-canvas');
-const nativeReader = $('leitura');
+const nativeReader = $('texto');
 const index = $('qi-index');
 const jump = $('qi-jump');
 const prev = $('qi-prev'), next = $('qi-next');
@@ -32,6 +34,7 @@ for (const [i, poem] of [...nativeReader.querySelectorAll('.vj-poem')].entries()
   poem.prepend(label);
 }
 const total=78;
+for(let n=1;n<=total;n++) pageSelect.add(new Option(String(n),String(n)));
 let serial=0, pageNum=1;
 const sheets = new Map();
 const width = 880, height = 1320;
@@ -59,7 +62,8 @@ function caption(n){
 }
 function labels(){
   const n=pageNum;
-  $('qi-count').value=n+' / '+total;
+  pageSelect.value=String(n);
+  $('qi-count').value=local('Página ','Page ','Página ')+n+' / '+total+' · '+caption(n);
   jump.value=contents.find(row=>row[2]===n)?.[2]||'';
   canvas.setAttribute('aria-label',local('Página ','Page ','Página ')+n+': '+caption(n));
   prev.disabled=n===1;
@@ -67,7 +71,7 @@ function labels(){
   const poem=contents.findLastIndex(row=>row[2]<=n);
   const opener=actPages.indexOf(n);
   const start=opener<0?poem:contents.findIndex(row=>row[2]>n);
-  $('qi-text').href=n>=10&&n<78&&start>=0?'#poema-'+String(start+1).padStart(2,'0'):'#leitura';
+  $('qi-text').href=n>=9&&n<78&&start>=0?'#poema-'+String(start+1).padStart(2,'0'):'#texto';
 }
 function message(state){
   $('qi-alert').dataset.state=state;
@@ -110,12 +114,12 @@ async function show(n){
 }
 function route(){
   const m=location.hash.match(/^#pagina-(\d+)$/);
-  const n=m ? Number(m[1]) : 0;
+  const n=location.hash==='#leitura' ? 1 : m ? Number(m[1]) : 0;
   if(n<1||n>total){
     if(!panel.hidden){
       ++serial;panel.hidden=true;nativeReader.hidden=false;
       const match=location.hash.match(/^#poema-(\d+)$/);
-      const target=match?$(match[0].slice(1))?.querySelector('h3'):location.hash==='#leitura'?$('vj-edition-title'):null;
+      const target=match?$(match[0].slice(1))?.querySelector('h3'):location.hash==='#texto'?$('vj-edition-title'):null;
       if (target){target.focus({preventScroll:true});target.scrollIntoView({block:'start'});}
     }
     return;
@@ -123,20 +127,22 @@ function route(){
   const opening=panel.hidden;
   panel.hidden=false;
   nativeReader.hidden=true;
-  if(opening) {
-    $('qi-title').focus({preventScroll:true});
-    panel.scrollIntoView({block:'start'});
-  }
+  if(opening) stage.focus({preventScroll:true});
   show(n);
+  frame();
+}
+function frame(){
+  requestAnimationFrame(()=>{if(!panel.hidden) stage.scrollIntoView({block:'start',behavior:'instant'});});
 }
 function go(n){
   if(n<1||n>total||n===pageNum) return;
   history.replaceState(null,'','#pagina-'+n);
   show(n);
-  $('qi-stage').scrollIntoView({block:'start'});
+  frame();
 }
 prev.onclick=()=>go(pageNum-1);
 next.onclick=()=>go(pageNum+1);
+pageSelect.onchange=()=>go(Number(pageSelect.value));
 jump.onchange=()=>{if(jump.value){const n=Number(jump.value);index.open=false;go(n);$('qi-title').focus({preventScroll:true});}};
 panel.addEventListener('click',e=>{
   const a=e.target.closest('.qi-turn');

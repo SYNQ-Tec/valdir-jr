@@ -13,10 +13,12 @@
 .qi-jump{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.25rem 0 .75rem}
 .qi-jump select{width:min(100%,22rem);min-height:44px;padding:.3rem .5rem;background:#f7f4eb;color:#151511;font:inherit}
 .qi-stage{display:grid;justify-items:center;background:#24231f;padding:.5rem;min-height:8rem;position:relative;scroll-margin-top:.6rem}
-.qi-sheet{position:relative;width:min(100%,31rem)}
+.qi-sheet{position:relative;width:min(100%,31rem,max(8rem,calc((100vh - 7rem) * 2 / 3)));width:min(100%,31rem,max(8rem,calc((100svh - 7rem) * 2 / 3)));aspect-ratio:2/3}
 .qi-stage canvas{display:block;width:100%;height:auto;background:#fff;box-shadow:0 6px 22px #0008}
 .qi-stage p{margin:.4rem 0;text-align:center}
-.qi-stage p:empty{position:absolute}
+.qi-stage p{position:absolute;inset:auto .6rem;top:1rem;z-index:1}
+.qi-stage p:empty{display:none}
+.qi-stage #qi-retry{position:absolute;bottom:1rem;z-index:2}
 .qi-turnbar{display:grid;grid-template-columns:1fr auto 1fr;gap:.4rem;align-items:center;margin-top:.85rem}
 .qi-reader button{background:#e9e0c8;color:#221f17;border:1px solid #e9e0c8;border-radius:0;min-height:44px;padding:.45rem .7rem;font:600 .9rem system-ui,sans-serif;cursor:pointer}
 .qi-reader button:disabled{opacity:.55;cursor:default}
@@ -33,3 +35,9 @@
 .qi-hotspot:hover,.qi-hotspot:focus-visible{outline:2px solid #88713c;background:#bda15a30}
 .qi-text-to-visual{margin:.15rem 0 1rem}
 .qi-text-to-visual a{display:inline-flex;align-items:center;min-height:44px}
+
+.qi-pages{display:flex;align-items:center;justify-content:center;gap:.35rem;white-space:nowrap;font-size:.86rem;font-variant-numeric:tabular-nums}
+.qi-pages select{min-width:3.6rem;min-height:44px;border:1px solid #ad9c76;border-radius:0;padding:.25rem .35rem;font:inherit;color:#221f17;background:#f7f4eb}
+.qi-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.qi-button-short{display:none}
+@media(max-width:380px){.qi-reader button[id^="qi-"]{min-width:44px}.qi-button-text{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.qi-button-short{display:inline}}
