@@ -1,0 +1,15 @@
+.vj-edition{scroll-margin-top:1.2rem}
+.vj-edition .read-inner{max-width:48rem;margin-inline:auto}
+.vj-edition .vj-intro{color:inherit;opacity:.86;margin:1rem 0 1.25rem}
+.vj-edition-tools{display:flex;flex-direction:column;gap:.45rem;margin-block-end:1.7rem;max-width:min(26rem,100%)}
+.vj-edition label{font:600 1rem/1.4 system-ui,sans-serif}
+.vj-edition select,.vj-edition button{background:#252525;color:#f6f1e7;border:1px solid #a19a8d;border-radius:.25rem;padding:.65rem .8rem;min-height:44px;max-width:100%;font:inherit}
+.vj-edition :focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.vj-poem h3{font:normal clamp(1.65rem,5.5vw,2.5rem)/1.18 Georgia,serif;margin:.2rem 0 1.2rem;scroll-margin-top:1.5rem}
+.vj-edition .vj-verse{font:400 clamp(1.09rem,4.45vw,1.28rem)/1.58 Georgia,serif;max-width:44ch}
+.vj-verse p{margin:0 0 1.1em}
+.vj-edition-controls{display:flex;justify-content:space-between;gap:.4rem;align-items:center;flex-wrap:wrap;margin:1.65rem 0;padding-top:1rem;border-top:1px solid #80786b}
+.vj-edition-controls button:disabled{opacity:.65}
+.vj-edition-links{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem}
+.vj-edition-links a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.25em}
+.vj-edition [hidden]{display:none!important}

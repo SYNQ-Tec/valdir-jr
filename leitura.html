@@ -4,5 +4,6 @@
 const query = new URLSearchParams(location.search);
 const slug = query.get('obra');
 const page = query.get('lang') === 'en' ? './en.html' : './';
-location.replace(page + (['quase','nostalgia'].includes(slug) ? '#ler-'+slug : '#obras'));
-</script></head><body><p><a href="./#ler-quase">Ler Quase Inteiro</a></p><p><a href="./#ler-nostalgia">Ler Nenhum Traço de Nostalgia</a></p></body></html>
+const editions = {quase:'quase-inteiro.html',nostalgia:'nenhum-traco-de-nostalgia.html'};
+location.replace(Object.hasOwn(editions,slug) ? editions[slug] + (query.get('lang') === 'en' ? '?lang=en' : '') + '#leitura' : page + '#obras');
+</script></head><body><p><a href="quase-inteiro.html#leitura">Ler Quase Inteiro</a></p><p><a href="nenhum-traco-de-nostalgia.html#leitura">Ler Nenhum Traço de Nostalgia</a></p></body></html>
