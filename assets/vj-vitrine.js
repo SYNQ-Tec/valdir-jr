@@ -9,30 +9,18 @@
   const t = (pt, english) => en ? english : pt;
   const local = id => document.getElementById(id)?.querySelector('.plate img')?.getAttribute('src');
   const link = (id, anchor) => document.getElementById(id)?.querySelector(anchor)?.getAttribute('href');
-  const catalogKinds = {
-    quase:t('Poesia · 62 poemas','Poetry · 62 poems'),
-    nostalgia:t('Poesia · 32 sonetos','Poetry · 32 sonnets'),
-    latido:t('Quadrinhos · Piloto','Comics · Pilot'),
-    serancia:t('Quadrinhos · Estação 01','Comics · Station 01'),
-    '125-dimensao':t('Experiência literária','Literary experience'),
-    infinito:t('Poesia · 30 poemas','Poetry · 30 poems')
-  };
-  const shortActions = {
-    quase:t('Ler','Read'), nostalgia:t('Ler','Read'), latido:t('Ver o piloto','See the pilot'),
-    serancia:t('Abrir a estação','Open station'), '125-dimensao':t('Entrar na jornada','Begin the journey'),
-    infinito:t('Ler','Read')
-  };
+  const readLabel = t('Leia','Read');
   const originalCovers = {
     quase:'./assets/quase-inteiro/capa.webp',
     nostalgia:'./assets/nenhum-traco/capa.webp'
   };
   const books = [
-    {id:'quase', title:'Quase Inteiro', type:t('Poesia · Edição gratuita','Poetry · Free edition'), desc:t('Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.','Sixty-two poems about the distance between who we are and who we want to be.'), url:link('quase','a.button'), action:t('Ler na página da obra','Read on the book page')},
-    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t('Sonetos · Edição gratuita','Sonnets · Free edition'), desc:t('Trinta e dois sonetos sobre identidade, cidade e o que o tempo não devolve.','Thirty-two sonnets about identity, the city and what time never gives back.'), url:link('nostalgia','a.button'), action:t('Ler na página da obra','Read on the book page')},
-    {id:'latido', title:'Antes do Primeiro Latido', type:t('Quadrinhos · Episódio-piloto gratuito','Comics · Free pilot episode'), desc:t('Dois irmãos, um primeiro lar e um mundo visto à altura de quatro patas.','Two siblings, a first home and a world seen from the height of four paws.'), imageAlt:t('Capa de Antes do Primeiro Latido — Episódio I, com os dois filhotes','Cover of Antes do Primeiro Latido — Episode I, featuring the two puppies'), image:'./assets/latido-capa-r02.webp', url:'https://synq-tec.github.io/antes-do-primeiro-latido/', action:t('Ler o episódio-piloto','Read the pilot episode')},
-    {id:'serancia', title:t('Serância','Serancia'), type:t('Quadrinhos interativos · Estação 01','Interactive comics · Station 01'), desc:t('Manchester, 1830. Siga o Errante por uma cidade em transformação.','Manchester, 1830. Follow the Wanderer through a city in transformation.'), url:link('serancia','a.button'), action:t('Abrir Estação 01','Open Station 01')},
-    {id:'125-dimensao', imageAlt:t('Capa oficial de 125ª Dimensão','Official cover of 125ª Dimensão'), title:'125ª Dimensão', type:t('Experiência literária · Acesso gratuito','Literary experience · Free access'), desc:t('Três livros de poemas se cruzam e dão origem a uma quarta narrativa.','Three books of poems intersect to reveal a fourth narrative.'), url:link('125-dimensao','a.button'), action:t('Iniciar a jornada','Begin the journey')},
-    {id:'infinito', title:'O Infinito Não Cabe em Verso', type:t('Poesia interativa · 30 poemas','Interactive poetry · 30 poems in Portuguese'), desc:t('Trinta poemas entre vestígios da cidade, marcas do tempo e novas saídas.','Thirty poems through traces of the city, the marks of time and new ways forward.'), url:link('infinito','a.button'), action:t('Abrir edição interativa','Open the interactive edition')}
+    {id:'quase', title:'Quase Inteiro', type:t("Poesia · 62 poemas","Poetry · 62 poems"), desc:t("Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.","Sixty-two poems about the distance between who we are and who we want to be."), url:link('quase','a.button')},
+    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t("Sonetos · 32 poemas","Sonnets · 32 poems"), desc:t("Trinta e dois sonetos sobre quem somos quando a cidade muda e o tempo não devolve o que levou.","Thirty-two sonnets about who we become when the city changes and time gives nothing back."), url:link('nostalgia','a.button')},
+    {id:'latido', title:'Antes do Primeiro Latido', type:t("Quadrinhos · Episódio-piloto","Comics · Pilot episode"), desc:t("Dois filhotes, um primeiro abrigo e um mundo inteiro à altura de quatro patas.","Two puppies, their first shelter and a whole world seen from four paws up."), imageAlt:t('Capa de Antes do Primeiro Latido — Episódio I, com os dois filhotes','Cover of Antes do Primeiro Latido — Episode I, featuring the two puppies'), image:'./assets/latido-capa-r02.webp', url:'https://synq-tec.github.io/antes-do-primeiro-latido/'},
+    {id:'serancia', title:t('Serância','Serancia'), type:t("Quadrinhos · Estação 01","Comics · Station 01"), desc:t("Manchester, 1830. O Errante atravessa uma cidade que as fábricas estão mudando por dentro.","Manchester, 1830. The Wanderer crosses a city being transformed from within by its factories."), url:link('serancia','a.button')},
+    {id:'125-dimensao', imageAlt:t('Capa oficial de 125ª Dimensão','Official cover of 125ª Dimensão'), title:'125ª Dimensão', type:t("Experiência literária","Literary experience"), desc:t("Três livros de poemas se cruzam. Dos encontros entre eles nasce uma quarta narrativa.","Three books of poems cross paths. Their encounters give rise to a fourth story."), url:link('125-dimensao','a.button')},
+    {id:'infinito', title:'O Infinito Não Cabe em Verso', type:t("Poesia interativa · 30 poemas","Interactive poetry · 30 poems in Portuguese"), desc:t("Trinta poemas sobre o que sobra da cidade, das lembranças e de quem tenta mudar de rumo.","Thirty poems about what remains of a city, its memories and the people trying to change course."), url:link('infinito','a.button')}
   ].filter(book => book.url);
   for (const book of books) if (!book.typographic) book.image ||= originalCovers[book.id] || local(book.id);
   if (books.length < 5) return;
@@ -76,7 +64,7 @@
     if (book.url.startsWith('#ler-')) a.addEventListener('click',event => {
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) catalog.close();
     });
-    const action = el('span','vj-catalog-action',shortActions[book.id] || book.action);
+    const action = el('span','vj-catalog-action',readLabel);
     const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
     icon.setAttribute('class','vj-catalog-arrow');
     icon.setAttribute('aria-hidden','true');
@@ -88,7 +76,7 @@
     stroke.setAttribute('stroke-width','1.7');
     icon.append(stroke);
     action.append(' ',icon);
-    a.append(el('strong','',book.title),el('span','vj-catalog-kind',catalogKinds[book.id] || book.type),action);
+    a.append(el('strong','',book.title),el('span','vj-catalog-kind',book.type),el('span','vj-catalog-teaser',book.desc),action);
     item.append(a);
     list.append(item);
   }
@@ -138,8 +126,8 @@
     kind.textContent = book.type;
     heading.textContent = book.title;
     description.textContent = book.desc;
-    read.textContent = (shortActions[book.id] || book.action) + ' →';
-    read.setAttribute('aria-label',(shortActions[book.id] || book.action) + ' — ' + book.title);
+    read.textContent = readLabel + ' →';
+    read.setAttribute('aria-label',readLabel + ' — ' + book.title);
     setHref(read,book.url);
     cover.classList.toggle('vj-puppies',book.id === 'latido');
     cover.classList.toggle('vj-125-cover',book.id === '125-dimensao');
@@ -152,19 +140,11 @@
       art.decoding = 'async';
       art.addEventListener('error', () => {
         if (!cover.contains(art)) return;
-        const wrapper = art.parentElement;
         art.remove();
-        if (wrapper?.classList.contains('vj-125-art-link') || wrapper?.classList.contains('vj-latido-cover-link')) wrapper.remove();
         coverText.hidden = false;
       });
       art.src = book.image;
-      if (book.id === '125-dimensao' || book.id === 'latido') {
-        const artLink = el('a',book.id === 'latido' ? 'vj-latido-cover-link' : 'vj-125-art-link');
-        setHref(artLink,book.url);
-        artLink.setAttribute('aria-label',book.action+' — '+book.title);
-        artLink.append(art);
-        cover.prepend(artLink);
-      } else cover.prepend(art);
+      cover.prepend(art);
     }
     count.textContent = t((active+1)+' de '+books.length,(active+1)+' of '+books.length);
     details.setAttribute('aria-live',paused ? 'polite' : 'off');

@@ -155,3 +155,7 @@
  .vj-vitrine #discover.vj-secondary{font-size:.75rem}
  .vj-catalog-list strong{font-size:.96rem}
 }
+
+/* Sinopses curtas e um único convite por obra. */
+.vj-catalog-list .vj-catalog-teaser{font:400 .84rem/1.33 Georgia,serif;color:var(--vj-muted);margin:.14rem 0 .2rem}
+:is(#latido,#125-dimensao) .plate img{height:auto;object-fit:contain}
