@@ -1,4 +1,4 @@
-.vj-vitrine:not(.vj-archive) main > :not(.vj-hero),.vj-vitrine:not(.vj-archive) > footer,.vj-vitrine:not(.vj-archive) .reading-progress,.vj-vitrine .vj-redundant,.vj-vitrine:not(.vj-archive) .vj-archive-nav {display:none!important}
+.vj-vitrine:not(.vj-archive) > footer,.vj-vitrine:not(.vj-archive) .reading-progress,.vj-vitrine .vj-redundant,.vj-vitrine:not(.vj-archive) .vj-archive-nav {display:none!important}
 .vj-vitrine .vj-hero {min-height:calc(100svh - 76px);display:grid;grid-template-columns:minmax(0, .9fr) minmax(0,1.1fr);align-content:center;align-items:center;gap:clamp(1.5rem,5vw,6rem);padding:clamp(2.2rem,5vw,5rem) 5vw}
 .vj-intro-copy,.vj-feature {position:relative;z-index:1;min-width:0}
 .vj-vitrine .vj-intro-copy h1 {font-size:clamp(4.3rem,11vw,10.2rem);margin:.2em 0 .25em}
