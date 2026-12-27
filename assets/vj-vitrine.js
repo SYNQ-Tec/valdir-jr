@@ -15,6 +15,7 @@
     nostalgia:'./assets/nenhum-traco/capa.webp'
   };
   const books = [
+    {id:'anjo', title:t('O Ponto Cego do Anjo','The Angel’s Blind Spot'), type:t('Romance · Kindle','Novel · Portuguese Kindle edition'), desc:t('Emily quer reunir a antiga banda do pai no casamento. As gravações da juventude guardam uma declaração de amor.','Emily wants her father’s old band to play at her wedding. Their old recordings hold a declaration of love.'), imageAlt:t('Capa oficial de O Ponto Cego do Anjo','Official Portuguese Kindle cover'), url:link('anjo','a.button'), action:t('Amazon Kindle','Amazon Kindle (Portuguese)')},
     {id:'quase', title:'Quase Inteiro', type:t("Poesia · 62 poemas","Poetry · 62 poems"), desc:t("Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.","Sixty-two poems about the distance between who we are and who we want to be."), url:link('quase','a.button')},
     {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t("Sonetos · 32 poemas","Sonnets · 32 poems"), desc:t("Trinta e dois sonetos sobre quem somos quando a cidade muda e o tempo não devolve o que levou.","Thirty-two sonnets about who we become when the city changes and time gives nothing back."), url:link('nostalgia','a.button')},
     {id:'latido', title:'Antes do Primeiro Latido', type:t("Quadrinhos · Episódio-piloto","Comics · Pilot episode"), desc:t("Dois filhotes, um primeiro abrigo e um mundo inteiro à altura de quatro patas.","Two puppies, their first shelter and a whole world seen from four paws up."), imageAlt:t('Capa de Antes do Primeiro Latido — Episódio I, com os dois filhotes','Cover of Antes do Primeiro Latido — Episode I, featuring the two puppies'), image:'./assets/latido-capa-r02.webp', url:'https://synq-tec.github.io/antes-do-primeiro-latido/'},
@@ -64,7 +65,7 @@
     if (book.url.startsWith('#ler-')) a.addEventListener('click',event => {
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) catalog.close();
     });
-    const action = el('span','vj-catalog-action',readLabel);
+    const action = el('span','vj-catalog-action',book.action || readLabel);
     const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
     icon.setAttribute('class','vj-catalog-arrow');
     icon.setAttribute('aria-hidden','true');
@@ -126,8 +127,9 @@
     kind.textContent = book.type;
     heading.textContent = book.title;
     description.textContent = book.desc;
-    read.textContent = readLabel + ' →';
-    read.setAttribute('aria-label',readLabel + ' — ' + book.title);
+    const actionLabel = book.action || readLabel;
+    read.textContent = actionLabel + ' →';
+    read.setAttribute('aria-label',actionLabel + ' — ' + book.title);
     setHref(read,book.url);
     cover.classList.toggle('vj-puppies',book.id === 'latido');
     cover.classList.toggle('vj-125-cover',book.id === '125-dimensao');
