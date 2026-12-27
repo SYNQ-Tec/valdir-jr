@@ -8,18 +8,17 @@
 
   const en = document.documentElement.lang.toLowerCase().startsWith('en');
   const text = en ? {
-    play: '♫ Play ambient music', pause: '♫ Pause ambient music',
+    play: '▶ Play ambient music', pause: '⏸ Pause ambient music',
     blocked: 'Press Play to start the soundtrack.',
     error: 'The soundtrack is unavailable. Press Play to retry.'
   } : {
-    play: '♫ Ativar música ambiente', pause: '♫ Pausar música ambiente',
-    blocked: 'Pressione Ativar para ouvir a trilha.',
-    error: 'Não foi possível tocar a trilha. Pressione Ativar para tentar novamente.'
+    play: '▶ Ouvir música ambiente', pause: '⏸ Pausar música ambiente',
+    blocked: 'Pressione Ouvir para iniciar a trilha.',
+    error: 'Não foi possível tocar a trilha. Pressione Ouvir para tentar novamente.'
   };
 
   const get = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   const set = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-  const prefKey = 'vj-ambient-music';
   const volumeKey = 'ambient-volume';
   const saved = get(volumeKey);
   const initial = saved !== null && Number.isFinite(Number(saved))
@@ -35,13 +34,12 @@
     toggle.textContent = playing ? text.pause : text.play;
   }
 
-  async function start(manual) {
+  async function start() {
     const attempt = ++revision;
     if (!audio.getAttribute('src') || audio.error) audio.src = source;
     try {
       await audio.play();
       if (attempt !== revision) return;
-      if (manual) set(prefKey, 'on');
       status.textContent = '';
     } catch (error) {
       if (attempt !== revision || error.name === 'AbortError') return;
@@ -52,9 +50,8 @@
   }
 
   toggle.addEventListener('click', () => {
-    if (audio.paused) { void start(true); return; }
+    if (audio.paused) { void start(); return; }
     ++revision;
-    set(prefKey, 'off');
     audio.pause();
     status.textContent = '';
     sync();
@@ -69,7 +66,5 @@
   audio.addEventListener('error', () => { status.textContent = text.error; sync(); });
   sync();
 
-  // Never override a visitor's pause or try to bypass autoplay restrictions.
-  // Some mobile browsers control volume only from the device itself.
-  if (get(prefKey) !== 'off' && Math.abs(audio.volume - initial / 100) < .02) void start(false);
+  // Playback starts only after an explicit click; previous visits cannot autoplay.
 })();
