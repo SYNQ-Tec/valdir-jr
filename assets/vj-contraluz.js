@@ -23,7 +23,8 @@ const obras=[
 ['125ª Dimensão','125-capa-r43-1.webp','#125-dimensao',['WebBook','WebBook','WebBook']],
 ['Antes do Primeiro Latido','latido-capa-r02.webp','#latido',['Quadrinhos','Comics','Cómic']],
 ['O Infinito Não Cabe em Verso',null,'#infinito',['Poesia interativa','Interactive poetry','Poesía interactiva']],
-['Serância',null,'#serancia',['Quadrinhos','Comics','Cómic']]
+['Serância',null,'#serancia',['Quadrinhos','Comics','Cómic']],
+['O Ponto Cego do Anjo',null,'#anjo',['Romance · Kindle','Novel · Portuguese Kindle edition','Novela · Kindle']]
 ];
 const focos=[
 [['Memória','Memory','Memoria'],['A cidade muda. A lembrança insiste no endereço antigo.','The city changes. Memory keeps returning to the old address.','La ciudad cambia. La memoria insiste en la antigua dirección.'],0],
