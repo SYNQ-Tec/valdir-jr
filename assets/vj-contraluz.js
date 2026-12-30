@@ -24,7 +24,8 @@ const obras=[
 ['Antes do Primeiro Latido','latido-capa-r02.webp','#latido',['Quadrinhos','Comics','Cómic']],
 ['O Infinito Não Cabe em Verso',null,'#infinito',['Poesia interativa','Interactive poetry','Poesía interactiva']],
 ['Serância',null,'#serancia',['Quadrinhos','Comics','Cómic']],
-['O Ponto Cego do Anjo',null,'#anjo',['Romance · Kindle','Novel · Portuguese Kindle edition','Novela · Kindle']]
+['O Ponto Cego do Anjo',null,'#anjo',['Romance · Kindle','Novel · Portuguese Kindle edition','Novela · Kindle']],
+['The Weight of Chance: The Echo of Our Choices','the-weight-of-chance-capa-r02.webp','#chance',['Romance · Kindle (EN)','Novel · English Kindle edition','Novela · Kindle (EN)']]
 ];
 const focos=[
 [['Memória','Memory','Memoria'],['A cidade muda. A lembrança insiste no endereço antigo.','The city changes. Memory keeps returning to the old address.','La ciudad cambia. La memoria insiste en la antigua dirección.'],0],

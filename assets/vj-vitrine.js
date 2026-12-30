@@ -15,6 +15,7 @@
     nostalgia:'./assets/nenhum-traco/capa.webp'
   };
   const books = [
+    {id:'chance', title:'The Weight of Chance: The Echo of Our Choices', type:t('Romance · Kindle (EN)','Novel · English Kindle edition'), desc:t('Joseph Baptiste, família, memória e a música que sonha tocar.','Joseph Baptiste, family, memory and the music he longs to play.'), imageAlt:t('Capa de The Weight of Chance','Official English Kindle cover'), image:'./assets/the-weight-of-chance-capa-r02.webp', url:link('chance','a.button'), action:t('Amazon Kindle (EN)','Amazon Kindle')},
     {id:'anjo', title:t('O Ponto Cego do Anjo','The Angel’s Blind Spot'), type:t('Romance · Kindle','Novel · Portuguese Kindle edition'), desc:t('Emily quer reunir a antiga banda do pai no casamento. As gravações da juventude guardam uma declaração de amor.','Emily wants her father’s old band to play at her wedding. Their old recordings hold a declaration of love.'), imageAlt:t('Capa oficial de O Ponto Cego do Anjo','Official Portuguese Kindle cover'), url:link('anjo','a.button'), action:t('Amazon Kindle','Amazon Kindle (Portuguese)')},
     {id:'quase', title:'Quase Inteiro', type:t("Poesia · 62 poemas","Poetry · 62 poems"), desc:t("Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.","Sixty-two poems about the distance between who we are and who we want to be."), url:link('quase','a.button')},
     {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t("Sonetos · 32 poemas","Sonnets · 32 poems"), desc:t("Trinta e dois sonetos sobre quem somos quando a cidade muda e o tempo não devolve o que levou.","Thirty-two sonnets about who we become when the city changes and time gives nothing back."), url:link('nostalgia','a.button')},
@@ -57,34 +58,60 @@
   const catalogTitle = el('div','vj-catalog-title');
   catalogTitle.append(title,el('p','vj-catalog-total',t(books.length+' obras publicadas',books.length+' published works')));
   ch.append(catalogTitle,close);
-  const list = el('ul','vj-catalog-list');
-  for (const book of books) {
-    const item = el('li');
-    const a = el('a');
+  const hint = el('p','vj-library-hint',t('Passe o cursor sobre a capa ou toque para conhecer a obra.','Hover over a cover or tap to discover the book.'));
+  const list = el('ul','vj-catalog-list vj-library-grid');
+  for (const [i,book] of books.entries()) {
+    const item = el('li','vj-library-compartment');
+    const shelfBook = button('vj-library-cover','',() => {
+      const wasOpen = item.classList.contains('is-selected');
+      for (const other of list.querySelectorAll('.is-selected')) {
+        other.classList.remove('is-selected');
+        other.querySelector('button')?.setAttribute('aria-expanded','false');
+      }
+      item.classList.toggle('is-selected',!wasOpen);
+      shelfBook.setAttribute('aria-expanded',String(!wasOpen));
+    });
+    shelfBook.setAttribute('aria-label',t('Conhecer ','Discover ')+book.title);
+    shelfBook.setAttribute('aria-expanded','false');
+    const id='vj-library-detail-'+i;
+    shelfBook.setAttribute('aria-controls',id);
+    const img = el('img','vj-library-art');
+    img.alt = book.imageAlt || t('Capa original de ','Original cover of ')+book.title;
+    img.src = book.image;
+    img.decoding = 'async';
+    shelfBook.append(img);
+    const detail = el('div','vj-library-detail'); detail.id=id;
+    const title = el('strong','vj-library-book-title',book.title);
+    const type = el('span','vj-library-kind',book.type);
+    const synopsis = el('p','vj-library-synopsis',book.desc);
+    const a = el('a','vj-library-read',(book.action || readLabel)+' ↗');
     setHref(a,book.url);
-    if (book.url.startsWith('#ler-')) a.addEventListener('click',event => {
+    if (book.url.startsWith('#')) a.addEventListener('click',event => {
       if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) catalog.close();
     });
-    const action = el('span','vj-catalog-action',book.action || readLabel);
-    const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
-    icon.setAttribute('class','vj-catalog-arrow');
-    icon.setAttribute('aria-hidden','true');
-    icon.setAttribute('viewBox','0 0 16 16');
-    const stroke = document.createElementNS('http://www.w3.org/2000/svg','path');
-    stroke.setAttribute('d',a.target === '_blank' ? 'M4 12 12 4M5 4h7v7' : 'M2 8h11M9 4l4 4-4 4');
-    stroke.setAttribute('fill','none');
-    stroke.setAttribute('stroke','currentColor');
-    stroke.setAttribute('stroke-width','1.7');
-    icon.append(stroke);
-    action.append(' ',icon);
-    a.append(el('strong','',book.title),el('span','vj-catalog-kind',book.type),el('span','vj-catalog-teaser',book.desc),action);
-    item.append(a);
+    const facts = el('a','vj-library-facts',t('Sinopse e ficha ↓','Synopsis & details ↓'));
+    facts.href='#'+book.id;
+    facts.addEventListener('click',() => catalog.close());
+    const actions=el('div','vj-library-actions'); actions.append(a,facts);
+    const dismiss = button('vj-library-dismiss', '×', event => {
+      event.stopPropagation();
+      item.classList.remove('is-selected');
+      shelfBook.setAttribute('aria-expanded','false');
+      event.currentTarget.blur();
+      shelfBook.blur();
+    });
+    dismiss.setAttribute('aria-label',t('Fechar informações','Close details'));
+    detail.append(dismiss,title,type,synopsis,actions);
+    const plaque=el('span','vj-library-plaque',book.title);
+    plaque.setAttribute('aria-hidden','true');
+    item.append(shelfBook,plaque,detail);
     list.append(item);
   }
+  catalog.classList.add('vj-library');
   const archiveLink = el('a','vj-archive-link',t('Sinopses e fichas das obras ↓','Synopses and book details ↓'));
   archiveLink.href = '#obras';
   archiveLink.addEventListener('click',() => catalog.close());
-  catalog.append(ch,list,archiveLink);
+  catalog.append(ch,hint,list,archiveLink);
   document.body.append(catalog);
 
   const feature = el('section','vj-feature');
@@ -180,7 +207,7 @@
       schedule();
     },{once:true});
   };
-  const shelfLink = button('vj-primary vj-shelf-link',t('Ver todas as obras','View all works'),event => openShelf(event.currentTarget));
+  const shelfLink = button('vj-primary vj-shelf-link',t('Minha estante','My bookshelf'),event => openShelf(event.currentTarget));
   const shelfArrow = el('span','', '→');
   shelfArrow.setAttribute('aria-hidden','true');
   shelfLink.append(shelfArrow);
