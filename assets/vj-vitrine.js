@@ -159,7 +159,7 @@
   };
   const paint = () => {
     const book = order[active];
-    kind.textContent = book.type+' · '+book.accessLabel;
+    kind.textContent = book.type+' · '+(book.access==='kindle'?t('Compra','Purchase'):book.accessLabel);
     heading.textContent = book.title;
     description.textContent = book.desc;
     const actionLabel = book.action || readLabel;
