@@ -17,14 +17,22 @@
   const books = [
     {id:'chance', title:'The Weight of Chance: The Echo of Our Choices', type:t('Romance · Kindle (EN)','Novel · English Kindle edition'), desc:t('Joseph Baptiste, família, memória e a música que sonha tocar.','Joseph Baptiste, family, memory and the music he longs to play.'), imageAlt:t('Capa de The Weight of Chance','Official English Kindle cover'), image:'./assets/the-weight-of-chance-capa-r02.webp', url:link('chance','a.button'), action:t('Amazon Kindle (EN)','Amazon Kindle')},
     {id:'anjo', title:t('O Ponto Cego do Anjo','The Angel’s Blind Spot'), type:t('Romance · Kindle','Novel · Portuguese Kindle edition'), desc:t('Emily quer reunir a antiga banda do pai no casamento. As gravações da juventude guardam uma declaração de amor.','Emily wants her father’s old band to play at her wedding. Their old recordings hold a declaration of love.'), imageAlt:t('Capa oficial de O Ponto Cego do Anjo','Official Portuguese Kindle cover'), url:link('anjo','a.button'), action:t('Amazon Kindle','Amazon Kindle (Portuguese)')},
-    {id:'quase', title:'Quase Inteiro', type:t("Poesia · 62 poemas","Poetry · 62 poems"), desc:t("Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.","Sixty-two poems about the distance between who we are and who we want to be."), url:link('quase','a.button')},
-    {id:'nostalgia', title:'Nenhum Traço de Nostalgia', type:t("Sonetos · 32 poemas","Sonnets · 32 poems"), desc:t("Trinta e dois sonetos sobre quem somos quando a cidade muda e o tempo não devolve o que levou.","Thirty-two sonnets about who we become when the city changes and time gives nothing back."), url:link('nostalgia','a.button')},
-    {id:'latido', title:'Antes do Primeiro Latido', type:t("Quadrinhos · Episódio-piloto","Comics · Pilot episode"), desc:t("Dois filhotes, um primeiro abrigo e um mundo inteiro à altura de quatro patas.","Two puppies, their first shelter and a whole world seen from four paws up."), imageAlt:t('Capa de Antes do Primeiro Latido — Episódio I, com os dois filhotes','Cover of Antes do Primeiro Latido — Episode I, featuring the two puppies'), image:'./assets/latido-capa-r02.webp', url:'https://synq-tec.github.io/antes-do-primeiro-latido/'},
+    {id:'quase', title:t('Quase Inteiro','Almost Whole'), type:t("Poesia · 62 poemas","Poetry · 62 poems"), desc:t("Sessenta e dois poemas sobre a distância entre quem somos e quem queremos ser.","Sixty-two poems about the distance between who we are and who we want to be."), url:link('quase','a.button')},
+    {id:'nostalgia', title:t('Nenhum Traço de Nostalgia','Not a Trace of Nostalgia'), type:t("Sonetos · 32 poemas","Sonnets · 32 poems"), desc:t("Trinta e dois sonetos sobre quem somos quando a cidade muda e o tempo não devolve o que levou.","Thirty-two sonnets about who we become when the city changes and time gives nothing back."), url:link('nostalgia','a.button')},
+    {id:'latido', title:t('Antes do Primeiro Latido','Before the First Bark'), type:t("Quadrinhos · Episódio-piloto","Comics · Pilot episode"), desc:t("Dois filhotes, um primeiro abrigo e um mundo inteiro à altura de quatro patas.","Two puppies, their first shelter and a whole world seen from four paws up."), imageAlt:t('Capa de Antes do Primeiro Latido — Episódio I, com os dois filhotes','Cover of Antes do Primeiro Latido — Episode I, featuring the two puppies'), image:'./assets/latido-capa-r02.webp', url:'https://synq-tec.github.io/antes-do-primeiro-latido/'},
     {id:'serancia', title:t('Serância','Serancia'), type:t("Quadrinhos · Estação 01","Comics · Station 01"), desc:t("Manchester, 1830. O Errante atravessa uma cidade que as fábricas estão mudando por dentro.","Manchester, 1830. The Wanderer crosses a city being transformed from within by its factories."), url:link('serancia','a.button')},
-    {id:'125-dimensao', imageAlt:t('Capa oficial de 125ª Dimensão','Official cover of 125ª Dimensão'), title:'125ª Dimensão', type:t("Experiência literária","Literary experience"), desc:t("Três livros de poemas se cruzam. Dos encontros entre eles nasce uma quarta narrativa.","Three books of poems cross paths. Their encounters give rise to a fourth story."), url:link('125-dimensao','a.button')},
-    {id:'infinito', title:'O Infinito Não Cabe em Verso', type:t("Poesia interativa · 30 poemas","Interactive poetry · 30 poems in Portuguese"), desc:t("Trinta poemas sobre o que sobra da cidade, das lembranças e de quem tenta mudar de rumo.","Thirty poems about what remains of a city, its memories and the people trying to change course."), url:link('infinito','a.button')}
+    {id:'125-dimensao', imageAlt:t('Capa oficial de 125ª Dimensão','Official cover of 125ª Dimensão'), title:t('125ª Dimensão','125 Dimensions'), type:t("Experiência literária","Literary experience"), desc:t("Três livros de poemas se cruzam. Dos encontros entre eles nasce uma quarta narrativa.","Three books of poems cross paths. Their encounters give rise to a fourth story."), url:link('125-dimensao','a.button')},
+    {id:'infinito', title:t('O Infinito Não Cabe em Verso','Infinity Cannot Fit into Verse'), type:t("Poesia interativa · 30 poemas","Interactive poetry · 30 poems in Portuguese"), desc:t("Trinta poemas sobre o que sobra da cidade, das lembranças e de quem tenta mudar de rumo.","Thirty poems about what remains of a city, its memories and the people trying to change course."), url:link('infinito','a.button')}
   ].filter(book => book.url);
-  for (const book of books) if (!book.typographic) book.image ||= originalCovers[book.id] || local(book.id);
+  const originalTitles={nostalgia:'Nenhum Traço de Nostalgia',quase:'Quase Inteiro',latido:'Antes do Primeiro Latido','125-dimensao':'125ª Dimensão',infinito:'O Infinito Não Cabe em Verso',anjo:'O Ponto Cego do Anjo'};
+  for (const book of books) {
+    if (!book.typographic) book.image ||= originalCovers[book.id] || local(book.id);
+    book.access=['anjo','chance'].includes(book.id)?'kindle':['nostalgia','quase'].includes(book.id)?'free':'online';
+    book.accessLabel=book.access==='kindle'?t('Kindle · Compra','Kindle · Purchase'):book.access==='free'?t('Leitura gratuita','Free reading'):t('Leitura online','Read online');
+    book.action=book.access==='kindle'?t('Comprar no Kindle','Buy on Kindle')+(book.id==='anjo'&&en?' (PT)':book.id==='chance'&&!en?' (EN)':''):book.access==='free'?t('Ler gratuitamente','Read free'):t('Ler online','Read online')+(book.id==='infinito'&&en?' (PT)':'');
+    book.originalTitle=en?originalTitles[book.id]:undefined;
+    if(book.id==='infinito'&&en) book.type += ' · PT';
+  }
   if (books.length < 5) return;
 
   const el = (tag, cls, value) => {
@@ -71,7 +79,7 @@
       item.classList.toggle('is-selected',!wasOpen);
       shelfBook.setAttribute('aria-expanded',String(!wasOpen));
     });
-    shelfBook.setAttribute('aria-label',t('Conhecer ','Discover ')+book.title);
+    shelfBook.setAttribute('aria-label',t('Conhecer ','Discover ')+book.title+' · '+book.accessLabel);
     shelfBook.setAttribute('aria-expanded','false');
     const id='vj-library-detail-'+i;
     shelfBook.setAttribute('aria-controls',id);
@@ -101,8 +109,8 @@
       shelfBook.blur();
     });
     dismiss.setAttribute('aria-label',t('Fechar informações','Close details'));
-    detail.append(dismiss,title,type,synopsis,actions);
-    const plaque=el('span','vj-library-plaque',book.title);
+    detail.append(dismiss,title,type); if(book.originalTitle) detail.append(el('span','vj-library-original',t('Título original: ','Original title: ')+book.originalTitle)); detail.append(synopsis,actions);
+    const plaque=el('span','vj-library-plaque'); plaque.append(el('span','vj-library-plaque-title',book.title),el('span','vj-library-access vj-access-'+book.access,book.accessLabel));
     plaque.setAttribute('aria-hidden','true');
     item.append(shelfBook,plaque,detail);
     list.append(item);
@@ -151,7 +159,7 @@
   };
   const paint = () => {
     const book = order[active];
-    kind.textContent = book.type;
+    kind.textContent = book.type+' · '+book.accessLabel;
     heading.textContent = book.title;
     description.textContent = book.desc;
     const actionLabel = book.action || readLabel;
