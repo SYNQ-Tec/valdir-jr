@@ -199,3 +199,9 @@ header .vj-signature-brand:focus-visible{outline:2px solid #e3ce9d;outline-offse
 .vj-library .vj-library-detail{padding-top:clamp(19px,2vw,27px)}
 @media(hover:hover){.vj-library .vj-library-dismiss{display:none}}
 @media(pointer:coarse){.vj-library .vj-library-dismiss{min-height:32px;min-width:32px}.vj-library .vj-library-detail{padding-top:25px}}
+
+/* Os oito exemplares têm o mesmo formato físico; a arte original recebe passe-partout discreto, sem cortar nem esticar. */
+.vj-library .vj-library-cover{width:auto;aspect-ratio:2/3;max-width:90%;height:clamp(125px,21vh,240px);min-height:105px;box-sizing:border-box}
+.vj-library .vj-library-art{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center;background:#171410;box-shadow:0 0 0 1px #d4a76536;box-sizing:border-box}
+@media(max-width:800px){.vj-library .vj-library-cover{height:175px;width:auto}}
+@media(max-width:480px){.vj-library .vj-library-cover{height:144px;width:auto}}
